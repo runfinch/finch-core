@@ -72,7 +72,7 @@ jobs:
           git am --abort 2>/dev/null || true
           git am ../patches/lima/*.patch || exit 1
 
-          sudo make clean native install PREFIX=/opt/homebrew || exit 1
+          make clean native install PREFIX=/opt/homebrew || exit 1
           echo "Installed limactl version: $(limactl --version)"
           
           cd ../../
@@ -147,6 +147,19 @@ jobs:
         # fs_usage:  built-in macOS tool used to capture opened files by limactl and qemu
 
         run: |
+          # /opt/homebrew is the homebrew location in ARM, which is owned by user.
+          # /usr/local is the x86 equivalent, which is usually root-owned,
+          # so the make command will likely fail as it expects /usr/local
+          # to be writeable, which it will not be since it's owned by root.
+          # This was not a noted issue for us until this commit, which  would only
+          # clean up libexec if it was owned by the running user. Since it wasn't,
+          # it would never get cleaned up, and it would fail for us.
+          # https://github.com/Homebrew/brew/commit/c728041fbb7b6b9666b968f7510dd120dda9d4e1
+
+          # Create the dir with sudo, then change the owner of libexec to user.
+          sudo mkdir -p /usr/local/libexec
+          sudo chown "${USER}" /usr/local/libexec
+
           # upgrade all packages first to ensure consistent dependency versions
           brew update
           brew install bash coreutils
@@ -171,7 +184,7 @@ jobs:
           git am --abort 2>/dev/null || true
           git am ../patches/lima/*.patch || exit 1
 
-          sudo make clean native install PREFIX=/usr/local || exit 1
+          make clean native install PREFIX=/usr/local || exit 1
           echo "Installed limactl version: $(limactl --version)"
           
           cd ../../
