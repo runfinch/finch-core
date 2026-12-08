@@ -122,7 +122,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           signoff: true
-          branch: create-pull-request/update-container-runtime-full-archive-${{ env.NERDCTL_TAG }}
+          branch: create-pull-request/update-container-runtime-full-archive
           delete-branch: true
           title: 'build(deps): update container runtime full archive to nerdctl-${{ env.NERDCTL_TAG }}'
           add-paths: deps/container-runtime-full-archive.conf
