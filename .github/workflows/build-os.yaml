@@ -216,8 +216,8 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           signoff: true
-          commit-message: "deps(os): update OS image to run ${{ github.run_id }}"
-          title: "deps(os): update OS image"
+          commit-message: "build(deps): update OS image to run ${{ github.run_id }}"
+          title: "build(deps): update OS image"
           body: |
             This PR was automatically created by the [build-os workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
             
