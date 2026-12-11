@@ -72,6 +72,7 @@ jobs:
           git am --abort 2>/dev/null || true
           git am ../patches/lima/*.patch || exit 1
 
+          sudo rm -rf /opt/homebrew/libexec/lima /opt/homebrew/share/lima /opt/homebrew/share/doc/lima
           sudo make clean uninstall
           make clean native install PREFIX=/opt/homebrew || exit 1
           echo "Installed limactl version: $(limactl --version)"
@@ -185,6 +186,7 @@ jobs:
           git am --abort 2>/dev/null || true
           git am ../patches/lima/*.patch || exit 1
 
+          sudo rm -rf /usr/local/libexec/lima /usr/local/share/lima /usr/local/share/doc/lima
           sudo make clean uninstall
           make native install PREFIX=/usr/local || exit 1
           echo "Installed limactl version: $(limactl --version)"
