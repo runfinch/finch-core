@@ -6,6 +6,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 UBUNTU_DEPS="$ROOT_DIR/deps/ubuntu-deps.conf"
 AL_DEPS="$ROOT_DIR/deps/amazon-linux-deps.conf"
+OVERRIDES="$ROOT_DIR/deps/binary-overrides.conf"
+
+# Prints <NAME>_OVERRIDE_VERSION and succeeds if <NAME> is in BINARY_OVERRIDES
+get_override_version() {
+    local name="$1"
+    [[ " $(sed -n 's/^BINARY_OVERRIDES=//p' "$OVERRIDES") " == *" $name "* ]] || return 1
+    sed -n "s/^${name}_OVERRIDE_VERSION=//p" "$OVERRIDES"
+}
 
 # Function to get latest tag from GitHub API
 get_latest_tag() {
@@ -119,7 +127,7 @@ update_al_dependency "FINCHD" "$FINCHD_LATEST" "$FINCHD_COMMIT"
 
 # Update nerdctl
 echo "Updating nerdctl..."
-NERDCTL_LATEST=$(get_latest_tag "containerd/nerdctl")
+NERDCTL_LATEST=$(get_override_version "NERDCTL" || get_latest_tag "containerd/nerdctl")
 NERDCTL_COMMIT=$(get_commit_for_tag "containerd/nerdctl" "$NERDCTL_LATEST")
 update_ubuntu_dependency "NERDCTL" "$NERDCTL_LATEST" "$NERDCTL_COMMIT"
 
@@ -129,7 +137,7 @@ NERDCTL_DOCKERFILE=$(get_nerdctl_dockerfile "$NERDCTL_LATEST")
 
 # Get BuildKit version from nerdctl Dockerfile
 echo "Getting BuildKit version from nerdctl Dockerfile..."
-BUILDKIT_VERSION=$(get_buildkit_version "$NERDCTL_DOCKERFILE")
+BUILDKIT_VERSION=$(get_override_version "BUILDKIT" || get_buildkit_version "$NERDCTL_DOCKERFILE")
 
 # Update buildkit with version from nerdctl
 echo "Updating buildkit to version $BUILDKIT_VERSION..."
@@ -146,7 +154,7 @@ update_al_dependency "SOCI" "$SOCI_LATEST" "$SOCI_COMMIT"
 
 # Update CNI plugins
 echo "Updating CNI plugins..."
-CNI_LATEST=$(get_cni_plugin_version "$NERDCTL_DOCKERFILE")
+CNI_LATEST=$(get_override_version "CNI" || get_cni_plugin_version "$NERDCTL_DOCKERFILE")
 CNI_COMMIT=$(get_commit_for_tag "containernetworking/plugins" "$CNI_LATEST")
 update_ubuntu_dependency "CNI" "$CNI_LATEST" "$CNI_COMMIT"
 
