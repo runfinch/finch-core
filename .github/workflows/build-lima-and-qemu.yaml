@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/build-lima-and-qemu.yaml
       - src/lima/**
+      - src/patches/lima/**
       - deps/qemu.conf
       - bin/lima-and-qemu.py
 
