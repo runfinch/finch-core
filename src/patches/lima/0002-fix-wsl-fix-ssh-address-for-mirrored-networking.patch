@@ -1,39 +1,39 @@
-From c427d71c005cc1d515f6ced8180b3952644721e1 Mon Sep 17 00:00:00 2001
+From e83fdb0befd1096b5ca821c465955fecd8796577 Mon Sep 17 00:00:00 2001
 From: David Son <davbson@amazon.com>
-Date: Thu, 12 Nov 2026 07:21:36 +0000
-Subject: [PATCH] fix(wsl): add fallback for Windows 10
+Date: Wed, 5 Aug 2026 22:53:31 +0000
+Subject: [PATCH] fix(wsl): fix ssh address for mirrored networking
 
 Signed-off-by: David Son <davbson@amazon.com>
 ---
- pkg/driver/wsl2/vm_windows.go | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkg/driver/wsl2/vm_windows.go | 28 ++++++++++++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
 diff --git a/pkg/driver/wsl2/vm_windows.go b/pkg/driver/wsl2/vm_windows.go
-index 3fb82f7f..3733edbe 100644
+index fa747bb7..3733edbe 100644
 --- a/pkg/driver/wsl2/vm_windows.go
 +++ b/pkg/driver/wsl2/vm_windows.go
-@@ -305,7 +305,7 @@ func readGuestSSHHostKeys(ctx context.Context, distroName string) ([]byte, error
+@@ -305,6 +305,8 @@ func readGuestSSHHostKeys(ctx context.Context, distroName string) ([]byte, error
  }
  
  // GetSSHAddress runs a hostname command to get the IP from inside of a wsl2 VM.
--// In WSL2 mirrrored mode, this should return 127.0.0.1 per Microsoft docs
 +// In WSL2 mirrored mode, this should return 127.0.0.1 per Microsoft docs
- // https://learn.microsoft.com/en-us/windows/wsl/networking
++// https://learn.microsoft.com/en-us/windows/wsl/networking
  //
  // Expected output (whitespace preserved, [] for optional):
-@@ -316,12 +316,23 @@ func readGuestSSHHostKeys(ctx context.Context, distroName string) ([]byte, error
+ // PS > wsl -d <distroName> bash -c hostname -I | cut -d' ' -f1
+@@ -313,9 +315,31 @@ func readGuestSSHHostKeys(ctx context.Context, distroName string) ([]byte, error
+ // hostname: unrecognized option: I
  func getSSHAddress(ctx context.Context, instName string) (string, error) {
  	distroName := "lima-" + instName
- 
--	// Mirrored networking
--	cmd := exec.CommandContext(ctx, "wsl.exe", "-d", distroName, "wslinfo", "--networking-mode")
+-	// Ubuntu
+-	cmd := exec.CommandContext(ctx, "wsl.exe", "-d", distroName, "bash", "-c", `hostname -I | cut -d ' ' -f1`)
++
 +	// Mirrored mode
 +	cmd := exec.CommandContext(ctx, "wsl.exe", "-d", distroName, "sh", "-c", "command -v wslinfo || true")
  	out, err := cmd.CombinedOutput()
- 	if err != nil {
--		return "", fmt.Errorf("failed to check networking mode for instance %s: %w", distroName, err)
++	if err != nil {
 +		return "", fmt.Errorf("failed to check for existence of wslinfo for instance %s: %w", distroName, err)
- 	}
++	}
 +
 +	// Windows 10 doesn't have wslinfo command.
 +	// Windows 10 also doesn't support mirrored networking, so assume we are on NAT networking then.
@@ -45,9 +45,16 @@ index 3fb82f7f..3733edbe 100644
 +		}
 +	}
 +
- 	if strings.TrimSpace(string(out)) == "mirrored" {
- 		return "127.0.0.1", nil
- 	}
++	if strings.TrimSpace(string(out)) == "mirrored" {
++		return "127.0.0.1", nil
++	}
++
++	// Ubuntu
++	cmd = exec.CommandContext(ctx, "wsl.exe", "-d", distroName, "bash", "-c", `hostname -I | cut -d ' ' -f1`)
++	out, err = cmd.CombinedOutput()
+ 	if err == nil {
+ 		if addr := routableGuestIP(out); addr != "" {
+ 			return addr, nil
 -- 
 2.47.3
 
