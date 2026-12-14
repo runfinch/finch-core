@@ -57,11 +57,11 @@
 /opt/homebrew/Cellar/pcre2/10.49/lib/libpcre2-8.dylib → libpcre2-8.0.dylib
 /opt/homebrew/Cellar/pixman/0.46.4/lib/libpixman-1.0.dylib [602K]
 /opt/homebrew/Cellar/pixman/0.46.4/lib/libpixman-1.dylib → libpixman-1.0.dylib
-/opt/homebrew/Cellar/qemu/11.1.3/bin [ec2-user]
-/opt/homebrew/Cellar/qemu/11.1.3/bin/qemu-img [2.0M]
-/opt/homebrew/Cellar/qemu/11.1.3/bin/qemu-system-aarch64 [30M]
-/opt/homebrew/Cellar/qemu/11.1.3/share/qemu/edk2-aarch64-code.fd [64M]
-/opt/homebrew/Cellar/qemu/11.1.3/share/qemu/efi-virtio.rom [157K]
+/opt/homebrew/Cellar/qemu/11.1.4/bin [ec2-user]
+/opt/homebrew/Cellar/qemu/11.1.4/bin/qemu-img [2.0M]
+/opt/homebrew/Cellar/qemu/11.1.4/bin/qemu-system-aarch64 [30M]
+/opt/homebrew/Cellar/qemu/11.1.4/share/qemu/edk2-aarch64-code.fd [64M]
+/opt/homebrew/Cellar/qemu/11.1.4/share/qemu/efi-virtio.rom [157K]
 /opt/homebrew/Cellar/snappy/1.3.1/lib/libsnappy.1.3.1.dylib [62K]
 /opt/homebrew/Cellar/snappy/1.3.1/lib/libsnappy.1.dylib → libsnappy.1.3.1.dylib
 /opt/homebrew/Cellar/snappy/1.3.1/lib/libsnappy.dylib → libsnappy.1.dylib
@@ -70,11 +70,12 @@
 /opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib [796K]
 /opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.dylib → libzstd.1.6.0.dylib
 /opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.dylib → libzstd.1.dylib
-/opt/homebrew/bin/limactl [31M]
+/opt/homebrew/bin/limactl [34M]
 /opt/homebrew/bin/qemu-img [34B]
 /opt/homebrew/bin/qemu-system-aarch64 [45B]
-/opt/homebrew/libexec/lima/limactl-mcp [6.8M]
-/opt/homebrew/libexec/lima/limactl-url-fedora-rawhide [1.3K]
+/opt/homebrew/libexec/lima/limactl-mcp [8.7M]
+/opt/homebrew/libexec/lima/limactl-menu [24M]
+/opt/homebrew/libexec/lima/limactl-url-fedora-rawhide [2.0K]
 /opt/homebrew/opt/capstone → ../Cellar/capstone/5.0.9
 /opt/homebrew/opt/dtc → ../Cellar/dtc/1.8.1
 /opt/homebrew/opt/gettext → ../Cellar/gettext/1.0
@@ -102,12 +103,12 @@
 /opt/homebrew/opt/pcre2 → ../Cellar/pcre2/10.49
 /opt/homebrew/opt/pixman → ../Cellar/pixman/0.46.4
 /opt/homebrew/opt/pzstd → ../Cellar/zstd/1.6.0
-/opt/homebrew/opt/qemu → ../Cellar/qemu/11.1.3
+/opt/homebrew/opt/qemu → ../Cellar/qemu/11.1.4
 /opt/homebrew/opt/snappy → ../Cellar/snappy/1.3.1
 /opt/homebrew/opt/vde → ../Cellar/vde/2.3.3
 /opt/homebrew/opt/zstd → ../Cellar/zstd/1.6.0
-/opt/homebrew/share/lima/lima-guestagent.Linux-aarch64.gz [6.9M]
+/opt/homebrew/share/lima/lima-guestagent.Linux-aarch64.gz [7.4M]
 /opt/homebrew/share/lima/templates/_default/mounts.yaml [171B]
-/opt/homebrew/share/lima/templates/_images/fedora-44.yaml [740B]
-/opt/homebrew/share/lima/templates/_images/ubuntu.yaml [2.4K]
-/opt/homebrew/share/qemu → ../Cellar/qemu/11.1.3/share/qemu
+/opt/homebrew/share/lima/templates/_images/fedora-44.yaml [892B]
+/opt/homebrew/share/lima/templates/_images/ubuntu.yaml [4.3K]
+/opt/homebrew/share/qemu → ../Cellar/qemu/11.1.4/share/qemu
