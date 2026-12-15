@@ -36,6 +36,14 @@ jobs:
             sudo pkill '^socket_vmnet'
           fi
 
+      - name: chown libexec for x86 runners
+        shell: zsh {0}
+        if: matrix.os[2] == 'amd64'
+        run: |
+          # brew requires ownership of the /usr/local folder to create libexec.
+          # Since it's usually owned by root, just create the folder ourselves.
+          sudo mkdir -p /usr/local/libexec
+          sudo chown "${USER}" /usr/local/libexec
       - name: Checkout AWS CDK main branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
