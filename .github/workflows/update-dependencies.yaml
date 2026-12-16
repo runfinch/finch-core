@@ -21,6 +21,7 @@ on:
       - bin/update-lima-bundles.sh
       - bin/update-container-runtime-full-archive.sh
       - bin/update-linux-dependencies.sh
+      - deps/binary-overrides.conf
 
 permissions:
   contents: read
