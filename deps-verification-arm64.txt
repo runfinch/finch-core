@@ -74,7 +74,7 @@
 /opt/homebrew/bin/qemu-img [34B]
 /opt/homebrew/bin/qemu-system-aarch64 [45B]
 /opt/homebrew/libexec/lima/limactl-mcp [8.7M]
-/opt/homebrew/libexec/lima/limactl-menu [24M]
+/opt/homebrew/libexec/lima/limactl-menu [23M]
 /opt/homebrew/libexec/lima/limactl-url-fedora-rawhide [2.0K]
 /opt/homebrew/opt/capstone → ../Cellar/capstone/5.0.9
 /opt/homebrew/opt/dtc → ../Cellar/dtc/1.8.1
