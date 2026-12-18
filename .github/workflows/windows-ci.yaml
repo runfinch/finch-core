@@ -46,6 +46,7 @@ jobs:
         with:
           go-version-file: e2e/go.mod
           cache-dependency-path: e2e/go.sum
+          go-version-file-latest-patch: true
       - name: Install platform dependencies
         run: make install.dependencies
       - name: Clean up dependencies
