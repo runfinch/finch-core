@@ -4,21 +4,21 @@
 /opt/homebrew/Cellar/dtc/1.8.1/lib/libfdt.dylib → libfdt.1.dylib
 /opt/homebrew/Cellar/gettext/1.0/lib/libintl.8.dylib [207K]
 /opt/homebrew/Cellar/gettext/1.0/lib/libintl.dylib → libintl.8.dylib
-/opt/homebrew/Cellar/glib/2.90.2/lib/libgio-2.0.0.dylib [1.9M]
-/opt/homebrew/Cellar/glib/2.90.2/lib/libgio-2.0.dylib → libgio-2.0.0.dylib
-/opt/homebrew/Cellar/glib/2.90.2/lib/libglib-2.0.0.dylib [1.3M]
-/opt/homebrew/Cellar/glib/2.90.2/lib/libglib-2.0.dylib → libglib-2.0.0.dylib
-/opt/homebrew/Cellar/glib/2.90.2/lib/libgmodule-2.0.0.dylib [52K]
-/opt/homebrew/Cellar/glib/2.90.2/lib/libgmodule-2.0.dylib → libgmodule-2.0.0.dylib
-/opt/homebrew/Cellar/glib/2.90.2/lib/libgobject-2.0.0.dylib [402K]
-/opt/homebrew/Cellar/glib/2.90.2/lib/libgobject-2.0.dylib → libgobject-2.0.0.dylib
+/opt/homebrew/Cellar/glib/2.90.3/lib/libgio-2.0.0.dylib [1.9M]
+/opt/homebrew/Cellar/glib/2.90.3/lib/libgio-2.0.dylib → libgio-2.0.0.dylib
+/opt/homebrew/Cellar/glib/2.90.3/lib/libglib-2.0.0.dylib [1.3M]
+/opt/homebrew/Cellar/glib/2.90.3/lib/libglib-2.0.dylib → libglib-2.0.0.dylib
+/opt/homebrew/Cellar/glib/2.90.3/lib/libgmodule-2.0.0.dylib [52K]
+/opt/homebrew/Cellar/glib/2.90.3/lib/libgmodule-2.0.dylib → libgmodule-2.0.0.dylib
+/opt/homebrew/Cellar/glib/2.90.3/lib/libgobject-2.0.0.dylib [402K]
+/opt/homebrew/Cellar/glib/2.90.3/lib/libgobject-2.0.dylib → libgobject-2.0.0.dylib
 /opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib [427K]
 /opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.dylib → libgmp.10.dylib
 /opt/homebrew/Cellar/gnutls/3.8.14/lib/libgnutls.30.dylib [2.3M]
 /opt/homebrew/Cellar/gnutls/3.8.14/lib/libgnutls.dylib → libgnutls.30.dylib
-/opt/homebrew/Cellar/jpeg-turbo/3.2.1/lib/libjpeg.8.3.2.dylib [446K]
-/opt/homebrew/Cellar/jpeg-turbo/3.2.1/lib/libjpeg.8.dylib → libjpeg.8.3.2.dylib
-/opt/homebrew/Cellar/jpeg-turbo/3.2.1/lib/libjpeg.dylib → libjpeg.8.dylib
+/opt/homebrew/Cellar/jpeg-turbo/3.2.2/lib/libjpeg.8.3.2.dylib [446K]
+/opt/homebrew/Cellar/jpeg-turbo/3.2.2/lib/libjpeg.8.dylib → libjpeg.8.3.2.dylib
+/opt/homebrew/Cellar/jpeg-turbo/3.2.2/lib/libjpeg.dylib → libjpeg.8.dylib
 /opt/homebrew/Cellar/libidn2/2.3.8/lib/libidn2.0.dylib [235K]
 /opt/homebrew/Cellar/libidn2/2.3.8/lib/libidn2.dylib → libidn2.0.dylib
 /opt/homebrew/Cellar/libpng/1.6.59/lib/libpng.dylib → libpng16.dylib
@@ -53,8 +53,8 @@
 /opt/homebrew/Cellar/p11-kit/0.26.6/lib/libp11-kit.0.dylib [1.6M]
 /opt/homebrew/Cellar/p11-kit/0.26.6/lib/libp11-kit.dylib → libp11-kit.0.dylib
 /opt/homebrew/Cellar/p11-kit/0.26.6/lib/p11-kit-proxy.dylib → libp11-kit.0.dylib
-/opt/homebrew/Cellar/pcre2/10.49/lib/libpcre2-8.0.dylib [561K]
-/opt/homebrew/Cellar/pcre2/10.49/lib/libpcre2-8.dylib → libpcre2-8.0.dylib
+/opt/homebrew/Cellar/pcre2/10.50/lib/libpcre2-8.0.dylib [545K]
+/opt/homebrew/Cellar/pcre2/10.50/lib/libpcre2-8.dylib → libpcre2-8.0.dylib
 /opt/homebrew/Cellar/pixman/0.46.4/lib/libpixman-1.0.dylib [602K]
 /opt/homebrew/Cellar/pixman/0.46.4/lib/libpixman-1.dylib → libpixman-1.0.dylib
 /opt/homebrew/Cellar/qemu/11.1.4/bin [ec2-user]
@@ -79,12 +79,12 @@
 /opt/homebrew/opt/capstone → ../Cellar/capstone/5.0.9
 /opt/homebrew/opt/dtc → ../Cellar/dtc/1.8.1
 /opt/homebrew/opt/gettext → ../Cellar/gettext/1.0
-/opt/homebrew/opt/glib → ../Cellar/glib/2.90.2
+/opt/homebrew/opt/glib → ../Cellar/glib/2.90.3
 /opt/homebrew/opt/gmp → ../Cellar/gmp/6.3.0
 /opt/homebrew/opt/gnutls → ../Cellar/gnutls/3.8.14
-/opt/homebrew/opt/jpeg-turbo → ../Cellar/jpeg-turbo/3.2.1
+/opt/homebrew/opt/jpeg-turbo → ../Cellar/jpeg-turbo/3.2.2
 /opt/homebrew/opt/libidn2 → ../Cellar/libidn2/2.3.8
-/opt/homebrew/opt/libjpeg-turbo → ../Cellar/jpeg-turbo/3.2.1
+/opt/homebrew/opt/libjpeg-turbo → ../Cellar/jpeg-turbo/3.2.2
 /opt/homebrew/opt/libnettle → ../Cellar/nettle/4.0
 /opt/homebrew/opt/libpng → ../Cellar/libpng/1.6.59
 /opt/homebrew/opt/libslirp → ../Cellar/libslirp/4.9.8
@@ -100,7 +100,7 @@
 /opt/homebrew/opt/openssl → ../Cellar/openssl@4/4.1.1
 /opt/homebrew/opt/openssl@4 → ../Cellar/openssl@4/4.1.1
 /opt/homebrew/opt/p11-kit → ../Cellar/p11-kit/0.26.6
-/opt/homebrew/opt/pcre2 → ../Cellar/pcre2/10.49
+/opt/homebrew/opt/pcre2 → ../Cellar/pcre2/10.50
 /opt/homebrew/opt/pixman → ../Cellar/pixman/0.46.4
 /opt/homebrew/opt/pzstd → ../Cellar/zstd/1.6.0
 /opt/homebrew/opt/qemu → ../Cellar/qemu/11.1.4
