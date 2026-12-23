@@ -24,7 +24,7 @@ go 1.26.12
 
 require (
 	github.com/onsi/ginkgo/v2 v2.37.0
-	github.com/onsi/gomega v1.46.0
+	github.com/onsi/gomega v1.47.1
 	github.com/runfinch/common-tests v0.10.1
 )
 
